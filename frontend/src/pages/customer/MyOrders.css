@@ -1,0 +1,38 @@
+.orders-page {
+  padding: var(--space-7) 0;
+}
+
+.orders-page h1 {
+  font-size: var(--text-2xl);
+  margin-bottom: var(--space-5);
+}
+
+.order-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  padding: var(--space-4) var(--space-5);
+  margin-bottom: var(--space-3);
+  cursor: pointer;
+  transition: box-shadow 0.15s ease;
+}
+
+.order-row:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.order-row__info {
+  flex: 1;
+}
+
+.order-row__info h4 {
+  font-family: var(--font-display);
+  font-size: var(--text-base);
+  margin-bottom: 4px;
+}
+
+.order-row__info p {
+  margin: 0;
+  color: var(--color-ink-soft);
+  font-size: var(--text-sm);
+}

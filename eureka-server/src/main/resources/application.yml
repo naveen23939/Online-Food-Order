@@ -1,0 +1,18 @@
+server:
+  port: 8761
+
+spring:
+  application:
+    name: eureka-server
+
+eureka:
+  client:
+    register-with-eureka: false   # the server itself doesn't need to register
+    fetch-registry: false
+  server:
+    enable-self-preservation: false   # easier local dev — evicts dead instances fast
+
+logging:
+  level:
+    com.netflix.eureka: WARN
+    com.netflix.discovery: WARN

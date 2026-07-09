@@ -1,0 +1,79 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: false   # we define explicit routes below instead of auto-discovery
+      routes:
+
+        # ---------- USER SERVICE (public: register/login) ----------
+        - id: user-service
+          uri: lb://user-service
+          predicates:
+            - Path=/api/auth/**
+
+        # ---------- RESTAURANT SERVICE — public reads ----------
+        - id: restaurant-service-public
+          uri: lb://restaurant-service
+          predicates:
+            - Path=/api/restaurants/**
+            - Method=GET
+
+        # ---------- RESTAURANT SERVICE — owner/admin writes (JWT required) ----------
+        - id: restaurant-service-protected
+          uri: lb://restaurant-service
+          predicates:
+            - Path=/api/restaurants/**
+            - Method=POST,PUT,PATCH,DELETE
+          filters:
+            - AuthFilter
+
+        # ---------- FOOD DISCOVERY SERVICE (public: search) ----------
+        - id: food-discovery-service
+          uri: lb://food-discovery-service
+          predicates:
+            - Path=/api/food/**
+
+        # ---------- ORDER SERVICE (JWT required — must be logged in to order) ----------
+        - id: order-service
+          uri: lb://order-service
+          predicates:
+            - Path=/api/orders/**
+          filters:
+            - AuthFilter
+
+        # ---------- PAYMENT SERVICE (JWT required) ----------
+        - id: payment-service
+          uri: lb://payment-service
+          predicates:
+            - Path=/api/payments/**
+          filters:
+            - AuthFilter
+
+        # ---------- NOTIFICATION SERVICE (JWT required) ----------
+        - id: notification-service
+          uri: lb://notification-service
+          predicates:
+            - Path=/api/notifications/**
+          filters:
+            - AuthFilter
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+  instance:
+    prefer-ip-address: true
+
+# Must be the EXACT same secret configured in user-service (it signs, gateway verifies)
+jwt:
+  secret: dineontime-super-secret-key-change-this-in-production-min-32-chars
+
+logging:
+  level:
+    org.springframework.cloud.gateway: INFO

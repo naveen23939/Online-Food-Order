@@ -1,0 +1,19 @@
+{
+  "files": {
+    "main.css": "/static/css/main.5dbeaa6f.css",
+    "main.js": "/static/js/main.de9df0ec.js",
+    "static/media/register_food.png": "/static/media/register_food.20b7fdbf08e4b585f105.png",
+    "static/media/dominos.png": "/static/media/dominos.0a9ab24626c9fcf1a98e.png",
+    "static/media/ponnusamy.png": "/static/media/ponnusamy.95d8bd85aea8752d2d46.png",
+    "static/media/saravana_bhavan.png": "/static/media/saravana_bhavan.61c251010edcee19db57.png",
+    "static/media/anjappar.png": "/static/media/anjappar.1a28da28e7e8ede25d35.png",
+    "static/media/login_food.png": "/static/media/login_food.5df432f52094aacddc56.png",
+    "index.html": "/index.html",
+    "main.5dbeaa6f.css.map": "/static/css/main.5dbeaa6f.css.map",
+    "main.de9df0ec.js.map": "/static/js/main.de9df0ec.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.5dbeaa6f.css",
+    "static/js/main.de9df0ec.js"
+  ]
+}

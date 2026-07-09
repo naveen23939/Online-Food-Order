@@ -1,0 +1,32 @@
+.toast {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  margin-bottom: var(--space-4);
+}
+
+.toast--error {
+  background: var(--color-chili-light);
+  color: var(--color-chili);
+}
+
+.toast--success {
+  background: var(--color-curry-light);
+  color: var(--color-curry);
+}
+
+.toast__dismiss {
+  background: none;
+  border: none;
+  font-size: var(--text-lg);
+  line-height: 1;
+  cursor: pointer;
+  color: inherit;
+  opacity: 0.6;
+}
+.toast__dismiss:hover { opacity: 1; }

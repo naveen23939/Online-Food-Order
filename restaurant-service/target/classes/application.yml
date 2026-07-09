@@ -1,0 +1,35 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: restaurant-service
+  datasource:
+    url: jdbc:mysql://localhost:3306/restaurant_db?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=UTC
+    username: root
+    password: 0628
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+    # Hibernate creates the tables first, THEN data.sql runs — otherwise
+    # the seed inserts below would fail against tables that don't exist yet.
+    defer-datasource-initialization: true
+  sql:
+    init:
+      mode: always   # Spring Boot only auto-runs data.sql for embedded DBs by default; MySQL needs this explicitly
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+  instance:
+    prefer-ip-address: true
+
+logging:
+  level:
+    com.dineontime: INFO

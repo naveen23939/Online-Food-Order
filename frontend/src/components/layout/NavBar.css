@@ -1,0 +1,64 @@
+.navbar {
+  background: var(--color-cream);
+  border-bottom: 1px solid var(--color-border);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.navbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+}
+
+.navbar__brand-mark {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  color: var(--color-ink);
+  letter-spacing: -0.01em;
+}
+
+.navbar__links {
+  display: flex;
+  gap: var(--space-6);
+  font-weight: 600;
+  font-size: var(--text-sm);
+}
+
+.navbar__links a {
+  color: var(--color-ink-soft);
+  transition: color 0.15s ease;
+}
+
+.navbar__links a:hover {
+  color: var(--color-turmeric-dark);
+}
+
+.navbar__auth {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.navbar__user {
+  font-size: var(--text-sm);
+  color: var(--color-ink-soft);
+  margin-right: var(--space-2);
+}
+
+.navbar__guest-badge {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--color-turmeric-dark);
+  background: var(--color-turmeric-light);
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  margin-right: var(--space-2);
+}
+
+@media (max-width: 720px) {
+  .navbar__links { display: none; }
+}
